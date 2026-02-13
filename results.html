@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتيجة الطالب - المعهد العالي للسياحة والفنادق</title>
+    <style>
+        :root {
+            --primary: #0b3d91;
+            --accent: #f29900;
+            --bg: #eef2f7;
+            --white: #ffffff;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background: var(--bg); 
+            color: #333; 
+        }
+
+        .top-header {
+            background: var(--white);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .top-header img { height: 70px; }
+        .header-title { color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+
+        .hero-banner {
+            background: linear-gradient(rgba(11, 61, 145, 0.6), rgba(11, 61, 145, 0.6)), 
+                        url('https://hith.edu.eg/wp-content/uploads/2021/05/albatros-aqua-park.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-banner h1 { margin: 0; font-size: 1.8rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+        .container {
+            max-width: 1000px;
+            margin: -40px auto 40px;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .student-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-right: 10px solid var(--accent);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .info-box { text-align: center; padding: 10px; border-left: 1px solid #eee; }
+        .info-box:last-child { border-left: none; }
+        .info-box label { display: block; color: #888; font-size: 0.85rem; margin-bottom: 8px; }
+        .info-box span { font-weight: 900; color: var(--primary); font-size: 1.1rem; }
+
+        .results-section {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--primary); color: white; padding: 18px; font-size: 1.1rem; text-align: right; }
+        td { padding: 15px; border-bottom: 1px solid #f0f0f0; text-align: right; font-weight: 600; }
+        
+        .grade-pill {
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 25px;
+            font-weight: 900;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .grade-A { background: #e8f5e9; color: #2e7d32; border: 1px solid #2e7d32; }
+        .grade-B { background: #e3f2fd; color: #0b3d91; border: 1px solid #0b3d91; }
+        .grade-C { background: #fff3e0; color: #ef6c00; border: 1px solid #ef6c00; }
+        .grade-D { background: #fbe9e7; color: #d84315; border: 1px solid #d84315; }
+        .grade-F { background: #ffebee; color: #c62828; border: 1px solid #c62828; }
+
+        .rules-section {
+            margin-top: 30px;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .rules-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .rules-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 2px solid #eee;
+        }
+
+        .info-box strong {
+           font-weight:500;
+           color:#555;
+            }
+
+        .backlog-card {
+            margin-top: 25px;
+            background: #fffdf2;
+            border: 2px dashed var(--accent);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .student-card { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-header">
+    <div class="header-title">نظام استخراج النتائج الإلكتروني</div>
+    <img src="logo.jpg" alt="لوجو المعهد">
+</div>
+
+<div class="hero-banner">
+    <h1>المعهد العالي للسياحة والفنادق بالغردقة</h1>
+    <p>بيان درجات الطالب للعام الأكاديمي 2025-2026</p>
+</div>
+
+<div class="container">
+    <div class="student-card">
+        <div class="info-box">
+            <label>الاسم بالكامل</label>
+            <span id="st-name">جاري التحميل...</span>
+        </div>
+        <div class="info-box">
+            <label>رقم الجلوس</label>
+            <span id="st-id">---</span>
+        </div>
+        <div class="info-box">
+            <label>المستوى الدراسي</label>
+            <span id="st-level">---</span>
+        </div>
+        <div class="info-box">
+            <label>الشعبة / التخصص</label>
+            <span id="st-dept">---</span>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 70%;">اسم المقرر الدراسي</th>
+                    <th style="text-align: center;">التقدير</th>
+                </tr>
+            </thead>
+            <tbody id="grades-body"></tbody>
+        </table>
+    </div>
+
+    <div id="backlog-area" class="backlog-card" style="display: none;">
+        <div style="font-weight: bold; color: #856404; margin-bottom: 10px;">📝 مواد التخلف (إن وجدت)</div>
+        <div id="backlog-list"></div>
+    </div>
+
+<div id="gpa-box" class="info-box" style="background: #fff9f0; border-right: 2px solid var(--accent); display:none;">
+    <label style="font-weight:bold; text-align:center; display:block;">
+        المعدل المتوسط الفصلي GPA
+    </label>
+
+    <div style="
+        display:flex; 
+        gap:10px; 
+        align-items:center; 
+        justify-content:center; 
+        flex-wrap:wrap; 
+        font-size:.9rem; 
+        margin-top:6px;
+    ">
+        
+        <span>
+            <strong>إجمالي النقاط</strong>
+            <span id="st-gpa-value" style="color:#0b3d91;">---</span>
+        </span>
+
+        <span> - </span>
+
+        <span>
+            <strong>التقدير العام</strong>
+            <span id="st-gpa-grade" style="color:#0b3d91;">---</span>
+        </span>
+
+    </div>
+</div>
+
+
+
+    <div id="rules-section" class="rules-section" style="display:none;">
+        <h3><span>....</span> صورة توضيحية لرموز المقررات بنظام الساعات المعتمدة</h3>
+        <img src="rules.jpg" alt="قواعد توزيع المواد" class="rules-image">
+    </div>
+
+    <div style="margin-top: 40px; text-align: center; color: #777; padding-bottom: 40px;">
+        <p style="font-size: 0.85rem; border-top: 1px solid #ddd; padding-top: 20px;">
+            * تعتمد هذه النتيجة بعد المراجعة النهائية من شؤون الطلاب بالمعهد.
+        </p>
+    </div>
+</div>
+
+<script>
+    // ... (نفس كود السكريبت السابق لجلب البيانات مع إضافة دالة fetchResult)
+    const API_URL = "https://script.google.com/macros/s/AKfycbzDGtKTAqDepie12-zmiCpCU_lrnAYJIpgPyHNyg21srft1yD-wuoGFri_nVdkQQT9OmA/exec";
+    const student = JSON.parse(localStorage.getItem("studentData"));
+
+    async function fetchResult() {
+    if (!student) { window.location.href = "index.html"; return; }
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "getStudentResult", code: student.code })
+        });
+        const res = await response.json();
+        if (res.status === "success") {
+
+document.getElementById("gpa-box").style.display = "block";
+document.getElementById("rules-section").style.display = "block";
+
+            const d = res.data;
+            
+
+            document.getElementById('st-name').innerText = d["الاســــــــــــــم"] || "---";
+            document.getElementById('st-id').innerText = d["رقم الجلوس"] || "---";
+            document.getElementById('st-level').innerText = d["المستوى"] || "---";
+            document.getElementById('st-dept').innerText = d["الشعبة"] || "---";
+            
+           const gpaValue = d["النقاط"] || "---";
+            const generalGrade = d["التقدير_8"] || d["التقدير_9"] || ""; // التقدير العام يكون غالباً بعد آخر مادة
+            document.getElementById('st-gpa-value').innerText = gpaValue;
+            document.getElementById('st-gpa-grade').innerText = generalGrade;
+
+
+            const tbody = document.getElementById('grades-body');
+            tbody.innerHTML = "";
+            
+
+            const subjects = [
+                { n: d["المادة"], g: d["التقدير"] },
+                { n: d["المادة_1"], g: d["التقدير_1"] },
+                { n: d["المادة_2"], g: d["التقدير_2"] },
+                { n: d["المادة_3"], g: d["التقدير_3"] },
+                { n: d["المادة_4"], g: d["التقدير_4"] },
+                { n: d["المادة_5"], g: d["التقدير_5"] },
+                { n: d["المادة_6"], g: d["التقدير_6"] },
+                { n: d["المادة_7"], g: d["التقدير_7"] }
+            ];
+
+            subjects.forEach(sub => {
+                // التأكد من أن المادة ليست فارغة وليست كلمة "GPA" أو "المجموع"
+                if (sub.n && sub.n.trim() !== "" && sub.n !== "-" && !sub.n.includes("GPA")) {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${sub.n}</td>
+                            <td style="text-align: center;">
+                                <span class="grade-pill ${getGradeClass(sub.g)}">${sub.g || '---'}</span>
+                            </td>
+                        </tr>`;
+                }
+            });
+            
+
+            const bArea = document.getElementById('backlog-area');
+            let bHtml = "";
+            // البحث عن مواد التخلف (حسب مسميات الشيت لديك)
+            if (d["مادة التخلف 1"] && d["مادة التخلف 1"] !== "-") 
+                bHtml += `<div>• ${d["مادة التخلف 1"]} (${d["التقدير 1"] || '---'})</div>`;
+            if (d["مادة التخلف 2"] && d["مادة التخلف 2"] !== "-") 
+                bHtml += `<div>• ${d["مادة التخلف 2"]} (${d["التقدير 210101"] || '---'})</div>`;
+            
+            if (bHtml !== "") { 
+                document.getElementById('backlog-list').innerHTML = bHtml; 
+                bArea.style.display = "block"; 
+            }
+        } else {
+            alert(res.msg);
+        }
+    } catch (e) { 
+        console.error(e);
+        alert("حدث خطأ في الاتصال بالسيرفر");
+    }
+}
+
+    function getGradeClass(grade) {
+        if (!grade) return "";
+        const g = grade.toString().toUpperCase();
+        if (g.includes('A')) return "grade-A";
+        if (g.includes('B')) return "grade-B";
+        if (g.includes('C')) return "grade-C";
+        if (g.includes('D')) return "grade-D";
+        if (g.includes('F') || g === 'ض') return "grade-F";
+        return "";
+    }
+    window.onload = fetchResult;
+</script>
+</body>
+</html>

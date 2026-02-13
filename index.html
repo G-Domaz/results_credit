@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة الطالب | المعهد العالي للسياحة والفنادق</title>
+
+<style>
+    :root {
+        --main: #0b3c5d;
+        --accent: #1d72b8;
+        --bg: #f0f2f5;
+        --success: #28a745;
+        --error: #dc3545;
+        --white: #ffffff;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* الهيدر المحسن */
+    .header {
+        background: var(--main);
+        color: var(--white);
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .header img { height: 70px; border-radius: 5px; background: white; padding: 2px; }
+    .header .title-text { display: flex; flex-direction: column; }
+    .header .title { font-size: 1.2rem; font-weight: bold; }
+    .header .subtitle { font-size: 0.9rem; opacity: 0.8; }
+
+    /* حاوية تسجيل الدخول */
+    .main-content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .login-card {
+        background: var(--white);
+        width: 100%;
+        max-width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card-header {
+        background: #f8f9fa;
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+        color: var(--main);
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .card-body { padding: 30px; }
+
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 0.95rem; }
+    
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+        box-sizing: border-box;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+
+    input:focus {
+        border-color: var(--accent);
+        outline: none;
+        box-shadow: 0 0 8px rgba(29, 114, 184, 0.2);
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: var(--main);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    button:hover { background: var(--accent); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    #msg {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 6px;
+        text-align: center;
+        font-size: 0.9rem;
+        min-height: 20px;
+    }
+
+    .footer-img { width: 100%; border-top: 1px solid #eee; }
+    .footer-img img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <img src="logo.jpg" alt="Logo">
+    <div class="title-text">
+        <div class="title">المعهد العالي للسياحة والفنادق بالغردقة</div>
+        <div class="subtitle">نتيجة الطلاب وتسجيل المقررات الدراسية</div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="login-card">
+        <div class="card-header">تسجيل الدخول لطلاب المعهد  لتسجيل المقررات ثم اظهار النتيجة</div>
+        <div class="card-body">
+            <div id="loginSection">
+                <div class="form-group">
+                    <label>الرقم القومي (أو رقم جواز السفر)</label>
+                    <input type="text" id="userPass" placeholder="أدخل 14 رقم باللغة الإنجليزية" maxlength="14">
+                </div>
+                <button id="loginBtn" onclick="handleLogin()">تسجيل الدخول للمقررات ثم النتيجة</button>
+            </div>
+            <div id="msg"></div>
+        </div>
+        <div class="footer-img">
+            <img src="Cong.jpg" alt="Success Banner">
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxZ-W1RCMk5Rxy1BmJwcUksfMuGfvBBmo_9qB-YIKerzFlwwt9mQxgXw2gdCXJ--mF19A/exec";
+
+    async function handleLogin() {
+        const pass = document.getElementById('userPass').value.trim();
+        const msg = document.getElementById('msg');
+        const btn = document.getElementById('loginBtn');
+
+        // 1. التحقق من الحظر
+        const blockUntil = localStorage.getItem("blockUntil");
+        if (blockUntil && Date.now() < blockUntil) {
+            const timeLeft = Math.ceil((blockUntil - Date.now()) / 1000);
+            showMsg(`النظام مغلق مؤقتاً. حاول بعد ${timeLeft} ثانية`, "error");
+            return;
+        }
+
+        if (!pass) { showMsg("يرجى إدخال الرقم القومي أولاً", "error"); return; }
+
+        btn.disabled = true;
+        btn.innerText = "جاري التحقق...";
+        showMsg("انتظر قليلاً...", "primary");
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "login", password: pass })
+            });
+            const result = await response.json();
+
+            if (result.status === "success") {
+                localStorage.removeItem("loginAttempts");
+                localStorage.removeItem("blockUntil");
+                showMsg("تم التحقق بنجاح! جاري تحويلك...", "success");
+                localStorage.setItem("studentData", JSON.stringify(result.user));
+                setTimeout(() => { window.location.href = "registry.html"; }, 1200);
+            } else {
+                handleFailedAttempt();
+                showMsg(result.msg, "error");
+                btn.disabled = false;
+                btn.innerText = "تسجيل الدخول للنظام";
+            }
+        } catch (e) {
+            showMsg("خطأ في الاتصال بالسيرفر", "error");
+            btn.disabled = false;
+            btn.innerText = "تسجيل الدخول للنظام";
+        }
+    }
+
+    function handleFailedAttempt() {
+        let attempts = parseInt(localStorage.getItem("loginAttempts") || "0") + 1;
+        localStorage.setItem("loginAttempts", attempts);
+
+        if (attempts >= 3) {
+            const blockDuration = 5 * 60 * 1000; // 5 دقائق
+            localStorage.setItem("blockUntil", Date.now() + blockDuration);
+            alert("لقد تجاوزت المحاولات المسموحة. سيتم حظر الجهاز لمدة 5 دقائق.");
+            location.reload();
+        } else {
+            alert(`الرقم القومي غير صحيح! متبقي لك ${3 - attempts} محاولات.`);
+        }
+    }
+
+    function showMsg(text, type) {
+        const msg = document.getElementById('msg');
+        msg.innerText = text;
+        msg.style.display = "block";
+        if (type === "error") {
+            msg.style.background = "#f8d7da";
+            msg.style.color = "#721c24";
+        } else if (type === "success") {
+            msg.style.background = "#d4edda";
+            msg.style.color = "#155724";
+        } else {
+            msg.style.background = "#e2e3e5";
+            msg.style.color = "#383d41";
+        }
+    }
+</script>
+</body>
+</html>

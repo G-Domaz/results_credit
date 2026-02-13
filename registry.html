@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الطالب – المعهد العالي للسياحة والفنادق</title>
+    <style>
+        :root {
+            --primary: #0b3d91;
+            --secondary: #f0f5ff;
+            --accent: #f29900;
+            --success: #0f9d58;
+            --danger: #d93025;
+            --bg: #eef2f7;
+        }
+
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: #333; }
+        
+        .header { background: white; border-bottom: 4px solid var(--primary); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header img { height: 60px; }
+        .header-title { font-size: clamp(14px, 4vw, 20px); font-weight: bold; color: var(--primary); text-align: center; flex: 1; }
+        .hero { background: linear-gradient(rgba(11,61,145,0.7), rgba(11,61,145,0.7)), url('institute.jpg') center/cover; height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; font-weight: bold; text-align: center; padding: 0 10px; }
+
+        .student-name-box { background: linear-gradient(135deg, var(--primary), #1a5abf); color: white; padding: 20px; border-radius: 15px; font-size: 26px; font-weight: 900; text-align: center; margin: -40px auto 25px; max-width: 800px; border: 4px solid var(--accent); box-shadow: 0 10px 20px rgba(0,0,0,0.2); position: relative; z-index: 10; }
+
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 25px; margin: 20px auto; max-width: 1000px; width: 90%; }
+        h3 { color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .info-item { background: var(--secondary); padding: 15px; border-radius: 8px; border-right: 5px solid var(--primary); }
+        .info-item label { font-size: 12px; color: #666; display: block; margin-bottom: 5px; }
+        .info-item span { font-weight: bold; font-size: 15px; color: var(--primary); }
+
+        .course-tag { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 8px 16px; border-radius: 20px; margin: 5px; font-size: 14px; border: 1px solid #c2d7ff; }
+        .course-check-item { margin: 10px 0; padding: 12px; border: 1px solid #ddd; border-radius: 8px; display: flex; align-items: center; cursor: pointer; transition: 0.2s; }
+        .course-check-item:hover { background: #f0f7ff; border-color: var(--primary); }
+        .course-check-item input { width: 22px; height: 22px; margin-left: 15px; cursor: pointer; }
+
+        .btn { border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.3s; font-weight: bold; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--accent); color: white; }
+        .hidden { display: none !important; }
+        
+
+        #goToResultBtn {
+            background: var(--success);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(15, 157, 88, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(15, 157, 88, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(15, 157, 88, 0); }
+        }
+
+        .warning-box { background: #fff3e0; border-right: 6px solid #ff9800; padding: 15px; border-radius: 6px; margin: 15px 0; font-size: 14px; line-height: 1.6; }
+        .footer { text-align: center; padding: 30px; color: #777; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="logo.jpg" alt="Logo">
+        <div class="header-title">بوابة تسجيل المقررات الأكاديمية</div>
+        <button class="btn btn-warning" onclick="logout()">خروج</button>
+    </div>
+
+    <div class="hero">نظام إدارة المقررات - المعهد العالي للسياحة والفنادق</div>
+
+    <div id="studentNameBox" class="student-name-box hidden"></div>
+
+    <div class="card">
+        <h3>بيانات الطالب</h3>
+        <div id="personalData" class="info-grid">جاري تحميل البيانات...</div>
+    </div>
+
+    <div id="currentRegCard" class="card">
+        <h3>المقررات المسجلة حالياً</h3>
+        <div id="myCourses" style="display: flex; flex-wrap: wrap; margin-bottom: 20px;">لا توجد مواد مسجلة.</div>
+        
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <button id="showReBtn" class="btn btn-primary" onclick="toggleReReg()">ضرورة الضغط هنا لتسجيل مقررات الفصل الثاني لاظهار النتيجة</button>
+            <button id="goToResultBtn" class="btn btn-success hidden" onclick="window.location.href='results.html'">الانتقال مباشرة إلى النتيجة</button>
+        </div>
+    </div>
+
+    <div id="reRegSection" class="card hidden">
+        <h3>اختيار المقررات الجديدة</h3>
+        <div style="background: var(--secondary); padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+            المواد المختارة: <span id="countSelected" style="color: var(--danger); font-weight: bold;">0</span>
+        </div>
+        <div id="availableCoursesList"></div>
+        
+        <div class="warning-box">
+            <b>تنبيه:</b> التعديل متاح لمرة واحدة فقط. تأكد من اختيار كافة المواد المطلوبة قبل التأكيد.
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <button id="submitBtn" class="btn btn-success" style="width: 100%;" onclick="submitNewRegistration()">تأكيد التسجيل وإظهار النتيجة</button>
+            <button class="btn btn-danger" onclick="cancelReReg()">إلغاء</button>
+        </div>
+    </div>
+
+    <div class="footer">جميع الحقوق محفوظة © المعهد العالي للسياحة والفنادق بالغردقة</div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbzDGtKTAqDepie12-zmiCpCU_lrnAYJIpgPyHNyg21srft1yD-wuoGFri_nVdkQQT9OmA/exec";
+        const student = JSON.parse(localStorage.getItem("studentData"));
+        let maxAllowed = 3; 
+
+        async function loadProfile() {
+            if (!student) { window.location.href = "index.html"; return; }
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ action: "getStudentProfile", code: student.code })
+                });
+                const res = await response.json();
+
+                if (res.status === "success") {
+                    if (res.personal.max_courses) maxAllowed = parseInt(res.personal.max_courses);
+
+                    const nameBox = document.getElementById("studentNameBox");
+                    const studentName = res.personal["الاسم"] || res.personal["name"] || student.name;
+                    if (nameBox) {
+                        nameBox.innerText = "الطالب / " + studentName;
+                        nameBox.classList.remove("hidden");
+                    }
+
+                    const displayFields = ["ID", "رقم الجلوس", "code", "المرشد الاكاديمى", "رقم الهاتف", "اللغة الاولى", "اللغه الثانية"];
+                    const grid = document.getElementById("personalData");
+                    grid.innerHTML = displayFields.map(f => `
+                        <div class="info-item">
+                            <label>${f}</label>
+                            <span>${res.personal[f] || '---'}</span>
+                        </div>
+                    `).join('');
+
+
+                    const myCoursesDiv = document.getElementById('myCourses');
+                    const resultBtn = document.getElementById('goToResultBtn');
+
+                    if (res.registered && res.registered.length > 2) {
+                        const registered = res.registered.slice(2).filter(c => c && c.toString().trim() !== "");
+                        
+                        if (registered.length > 0) {
+                            myCoursesDiv.innerHTML = registered.map(c => `<span class="course-tag">${c}</span>`).join('');
+
+                            if (resultBtn) resultBtn.classList.remove("hidden");
+                        } else {
+                            myCoursesDiv.innerHTML = `<b style="color:red">لم يتم تسجيل المقررات حتى الآن</b>`;
+                        }
+                    } else {
+                        myCoursesDiv.innerHTML = `<b style="color:red">لم يتم تسجيل المقررات حتى الآن</b>`;
+                    }
+
+                    const list = document.getElementById('availableCoursesList');
+                    list.innerHTML = "";
+                    if (res.courses) {
+                        res.courses.headers.forEach((h, i) => {
+                            if (i >= 3 && res.courses.data[i]) {
+                                const val = res.courses.data[i];
+                                list.innerHTML += `
+                                    <label class="course-check-item">
+                                        <input type="checkbox" class="c-box" value="${val}" onchange="checkLimit(this)">
+                                        <span>${val}</span>
+                                    </label>`;
+                            }
+                        });
+                    }
+                }
+            } catch (e) { 
+                console.error(e); 
+                alert("خطأ في تحميل البيانات"); 
+            }
+        }
+
+        function checkLimit(el) {
+            const selectedCount = document.querySelectorAll('.c-box:checked').length;
+            if (selectedCount > maxAllowed) {
+                el.checked = false;
+                alert(`عفواً، الحد الأقصى المسموح به هو ${maxAllowed} مواد فقط.`);
+            }
+            document.getElementById("countSelected").innerText = document.querySelectorAll('.c-box:checked').length;
+        }
+
+        async function submitNewRegistration() {
+    const selected = Array.from(document.querySelectorAll('.c-box:checked')).map(cb => cb.value);
+    
+    // التحقق من العدد المسموح به
+    if (selected.length !== maxAllowed) {
+        alert(`يجب اختيار ${maxAllowed} مواد بالضبط حسب المسموح لك.`);
+        return;
+    }
+
+    // --- تم حذف سطر confirm من هنا للانتقال المباشر ---
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.style.opacity = "0.7";
+    btn.innerText = "انتظر جارٍ تسجيل المقررات واظهار نتيجتكم بالمعهد...";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "saveRegistration", code: student.code, courses: selected })
+        });
+        const res = await response.json();
+        
+        if (res.status === "success") {
+            // الانتقال المباشر فور النجاح
+            window.location.href = "results.html"; 
+        } else {
+            alert("عذراً: " + res.msg);
+            resetBtn(btn);
+        }
+    } catch (e) { 
+        alert("حدث خطأ في الاتصال، حاول مرة أخرى");
+        resetBtn(btn); 
+    }
+}
+
+        function resetBtn(btn) {
+            btn.disabled = false;
+            btn.style.opacity = "1";
+            btn.innerText = "تأكيد وإرسال";
+        }
+
+        function toggleReReg() {
+            document.getElementById('reRegSection').classList.remove('hidden');
+            document.getElementById('currentRegCard').classList.add('hidden');
+        }
+
+        function cancelReReg() { location.reload(); }
+        function logout() { localStorage.clear(); window.location.href = "index.html"; }
+
+        window.onload = loadProfile;
+    </script>
+</body>
+</html>
